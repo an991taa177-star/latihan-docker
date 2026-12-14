@@ -24,4 +24,4 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build Docker image
-        run: docker build -t latihan-docker-ci .
+        run: docker build -t latihan-docker-ci -f ./app/Dockerfile ./app
