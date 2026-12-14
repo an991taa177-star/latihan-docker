@@ -1,8 +1,8 @@
-name: CI Latihan Docker
+name: CI latihan-docker
 
 on:
   push:
-    branches: [main]
+    branches: [main, fitur-ci]
   pull_request:
     branches: [main]
 
@@ -10,8 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  security:
-    name: Pemeriksaan Secret
+  ci-check:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -19,17 +18,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Gitleaks Scan
+      - name: Run Gitleaks
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  docker-build:
-    name: Build Docker
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Build Docker Image
-        run: docker build -t latihan-docker:ci ./app
+      - name: Build Docker image
+        run: docker build -t latihan-docker-ci .
