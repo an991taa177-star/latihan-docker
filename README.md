@@ -14,3 +14,4 @@ Aplikasi web Flask + PostgreSQL + Mailpit yang dijalankan menggunakan Docker Com
    `docker compose ps && curl -i http://127.0.0.1:8000/health && curl -s http://127.0.0.1:8000/ ; echo`
 5. Hentikan stack saat selesai tanpa menghapus volume `pgdata_latihan`:
    `docker compose down`
+hai docker
